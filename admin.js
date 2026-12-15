@@ -80,11 +80,18 @@ settingsForm.onsubmit=e=>{
   });
 };
 $('reload').onclick=()=>handle(catalogue);
-$('login').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;handle(async()=>{const v=new FormData(f);await api.verifyCode(v.get('email'),v.get('code'));f.reset();status('');await load()})};
-$('sendCode').onclick=()=>handle(async()=>{
- const f=$('login');if(!f.elements.email.reportValidity())return;
- await api.sendCode(f.elements.email.value.trim());status('Consultez votre e-mail pour récupérer le code.');
-});
+$('login').onsubmit=e=>{
+  e.preventDefault();
+  const email=e.currentTarget.elements.email.value.trim();
+  handle(async()=>{await api.sendLink(email,location.origin+location.pathname);status('Ouvrez le lien reçu par e-mail.');});
+};
 $('logout').onclick=()=>{api.logout();location.reload()};
-handle(async()=>{api=backend(config,sessionStorage);if(api.hasSession())await load()});
+const fragment=new URLSearchParams(location.hash.slice(1));
+const hasAuthResult=fragment.has('access_token')||fragment.has('error');
+if(hasAuthResult)history.replaceState(null,'',location.pathname+location.search);
+handle(async()=>{
+  api=backend(config,sessionStorage);
+  if(hasAuthResult)await api.acceptLink(fragment);
+  if(api.hasSession())await load();
+});
 setInterval(()=>{if(api?.hasSession()&&!document.hidden&&!$('workspace').hidden)handle(catalogue)},6000);
