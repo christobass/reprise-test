@@ -32,15 +32,20 @@ export function backend(config, sessionStore) {
     return renewal;
   }
   return {
-    async sendCode(email) {
-      await request('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:false})});
+    async sendLink(email,redirect){
+      await request('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{
+        method:'POST',body:JSON.stringify({email,create_user:false})
+      });
     },
-    async verifyCode(email,code) {
-      const access=saveSession(await request('/auth/v1/verify',{method:'POST',body:JSON.stringify({email,token:code,type:'email'})}));
-      if (!await request('/rest/v1/rpc/reprise_is_admin',{method:'POST',body:'{}'},access)) {
-        sessionStore.removeItem('reprise:session:'+url);
+    async acceptLink(fragment){
+      if(fragment.get('error'))throw Error(fragment.get('error_description')||'Lien de connexion invalide.');
+      const access=fragment.get('access_token'), refresh=fragment.get('refresh_token');
+      const expires=Number(fragment.get('expires_in'));
+      if(!access||!refresh||!(expires>0))throw Error('Lien de connexion incomplet.');
+      if(!await request('/rest/v1/rpc/reprise_is_admin',{method:'POST',body:'{}'},access)){
         throw Error('Ce compte ne figure pas parmi les administrateurs Reprise.');
       }
+      saveSession({access_token:access,refresh_token:refresh,expires_in:expires});
     },
     async login(email,password) {
       const access = saveSession(await request('/auth/v1/token?grant_type=password',{ method:'POST',body:JSON.stringify({email,password}) }));
