@@ -2,7 +2,7 @@
 <body><header><a class="brand" href="./">↻ Reprise</a><button id="logout" hidden>Se déconnecter</button></header><main>
 <h1>Catalogue privé</h1><p>Vérifiez les fiches reçues de l’extension, puis publiez les appareils retenus.</p>
 <p id="status" class="status" role="status"></p>
-<form id="login" class="panel"><h2>Connexion administrateur</h2><label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label><button id="sendCode" type="button">Envoyer un code de connexion</button><label>Code reçu par e-mail<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></label><button class="primary">Ouvrir le catalogue privé</button></form>
+<form id="login" class="panel"><h2>Connexion administrateur</h2><label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label><button class="primary">Envoyer le lien de connexion</button></form>
 <div id="workspace" hidden>
 <details class="panel"><summary>Change, transport et marge</summary><form id="settings"><div class="fields">
 <label>FCFA pour 1 CNY<input name="cny_to_xof" type="number" min="0.01" step="0.01" required></label><label>Marge sur vente %<input name="margin_pct" type="number" min="0" max="99.99" step="0.01" required></label>
