@@ -20,16 +20,9 @@ async function show(){
     const heading=document.createElement('h2');heading.textContent=item.title;
     const desc=document.createElement('p');desc.textContent=item.description;
     const price=document.createElement('strong');price.textContent=money(item.price_xof);
-    const picture=document.createElement('button');picture.textContent='Voir les photos';picture.setAttribute('aria-label','Voir les photos de '+item.title);
-    picture.onclick=async()=>{
-      picture.disabled=true;
-      try{
-        const images=(await api.sign(item.photos,false)).filter(Boolean);
-        if (!images.length)throw Error('Photos indisponibles.');
-        current={...item,images};position=0;$('galleryTitle').textContent=item.title;drawPhoto();$('gallery').showModal();
-      }catch(e){$('status').textContent=e.message}finally{picture.disabled=false}
-    };
-    card.append(picture,heading,desc,price);$('catalogue').append(card);
+    const picture=document.createElement('a');picture.className='card-media';picture.href='product.html?id='+encodeURIComponent(item.id);picture.setAttribute('aria-label','Voir le détail de '+item.title);
+    const more=document.createElement('span');more.className='card-link';more.textContent='Voir la fiche complète';
+    card.append(picture,heading,desc,price,more);$('catalogue').append(card);
     api.sign(item.photos.slice(0,1),false).then(([src])=>{
       if (!src)return;
       const image=new Image();image.alt='';image.loading='lazy';image.src=src;picture.replaceChildren(image);
