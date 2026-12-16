@@ -1,6 +1,154 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reprise · Boutique</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="./">↻ Reprise</a><span class="header-note">Sélection contrôlée au Burkina Faso</span></header><main>
-<div class="hero"><h1>La sélection d’occasion</h1><p>Catalogue de test · Appareils et photos de démonstration · Prix en FCFA</p></div>
-<p id="status" class="status" role="status">Chargement du catalogue…</p><nav id="categories" class="category-nav" aria-label="Catégories de produits"></nav><section class="cards" id="catalogue" aria-label="Produits disponibles"></section>
-</main><dialog id="gallery" aria-labelledby="galleryTitle"><div class="display-bar"><h2 id="galleryTitle"></h2><button id="close">Fermer</button></div><img id="full" alt=""><div class="display-bar"><button id="prev">Précédente</button><span id="count" aria-live="polite"></span><button id="next">Suivante</button></div></dialog>
-<script type="module" src="shop.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f2f4">
+<meta name="description" content="Reprise · appareils d’occasion contrôlés au Burkina Faso : smartphones, tablettes, montres, ordinateurs. Prix en FCFA.">
+<title>Reprise · Boutique</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2324395b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 16a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M24.1 7.6v5h-5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-view="accueil">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="#accueil"><span class="brand__mark"><i data-icon="mark"></i></span>Reprise</a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#boutique" data-nav="boutique">Boutique</a>
+      <a href="#favoris" data-nav="favoris">Favoris <span class="count" data-fav-count hidden></span></a>
+    </nav>
+    <a class="icon-btn header-contact" data-whatsapp="Bonjour Reprise, j’ai une question." aria-label="Nous écrire sur WhatsApp"><i data-icon="chat"></i></a>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="wrap"><div class="alert" id="alert" role="alert" hidden><span id="alert-text"></span><button type="button" id="retry">Réessayer</button></div></div>
+
+  <!-- ============ Accueil ============ -->
+  <section class="view" data-view="accueil" aria-labelledby="titre-accueil">
+    <div class="wrap">
+      <div class="intro">
+        <h1 id="titre-accueil">La sélection d’occasion</h1>
+        <p>Appareils contrôlés au Burkina Faso · Prix en FCFA</p>
+      </div>
+
+      <form class="search search--home" id="home-search" role="search">
+        <label class="search__field">
+          <i data-icon="search"></i>
+          <span class="sr-only">Rechercher un produit</span>
+          <input type="search" name="q" placeholder="Rechercher un appareil…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <button class="icon-btn" type="button" id="home-filters" aria-label="Trier et filtrer"><i data-icon="sliders"></i></button>
+      </form>
+
+      <nav class="cats scroller" id="home-cats" aria-label="Catégories"></nav>
+
+      <section class="section" aria-labelledby="titre-une">
+        <div class="section-head"><h2 id="titre-une">À la une</h2><a class="link-more" href="#boutique">Voir tout <i data-icon="arrow"></i></a></div>
+        <div class="featured scroller" id="featured"></div>
+        <div class="dots" id="featured-dots" aria-hidden="true"></div>
+      </section>
+
+      <ul class="perks" aria-label="Nos engagements">
+        <li class="perk"><span class="perk__icon"><i data-icon="shield"></i></span><span>État<br> vérifié<small>Photos et état contrôlés avant mise en ligne</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="tag"></i></span><span>Prix<br> en FCFA<small>Le prix affiché est le prix de vente</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="chat"></i></span><span>Conseil<br> WhatsApp<small>Une question ? On vous répond directement</small></span></li>
+      </ul>
+
+      <section class="section" id="news-section" aria-labelledby="titre-nouveautes" hidden>
+        <div class="section-head"><h2 id="titre-nouveautes">Nouveautés</h2><a class="link-more" href="#boutique">Voir tout <i data-icon="arrow"></i></a></div>
+        <div class="rail scroller" id="news"></div>
+      </section>
+
+      <aside class="cta" aria-labelledby="titre-contact">
+        <span class="cta__kicker"><i data-icon="chat"></i>Conseil personnalisé</span>
+        <h2 id="titre-contact">Une question sur un appareil ?</h2>
+        <p>État, accessoires, disponibilité : écrivez-nous, nous vous répondons sur WhatsApp.</p>
+        <a class="btn btn--peach" data-whatsapp="Bonjour Reprise, j’ai une question sur un appareil.">Écrire sur WhatsApp <i data-icon="arrow"></i></a>
+      </aside>
+
+      <p class="fineprint">Catalogue de test · appareils et photos de démonstration.</p>
+    </div>
+  </section>
+
+  <!-- ============ Boutique ============ -->
+  <section class="view" data-view="boutique" aria-labelledby="shop-title" hidden>
+    <div class="appbar">
+      <div class="wrap appbar__in">
+        <a class="icon-btn icon-btn--flat back-btn" href="#accueil" aria-label="Retour à l’accueil"><i data-icon="back"></i></a>
+        <h1 class="appbar__title" id="shop-title">Boutique</h1>
+        <div class="appbar__end">
+          <button class="icon-btn icon-btn--flat" type="button" id="search-toggle" aria-label="Rechercher" aria-expanded="false" aria-controls="shop-search"><i data-icon="search"></i></button>
+          <button class="icon-btn icon-btn--flat" type="button" id="sort-open" aria-label="Trier les produits"><i data-icon="sliders"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <form class="search shop-search" id="shop-search" role="search" hidden>
+        <label class="search__field">
+          <i data-icon="search"></i>
+          <span class="sr-only">Rechercher dans la boutique</span>
+          <input type="search" id="shop-q" placeholder="Marque, modèle, stockage…" autocomplete="off" enterkeyhint="search">
+          <button class="search__clear" type="button" id="shop-clear" aria-label="Effacer la recherche" hidden><i data-icon="close"></i></button>
+        </label>
+      </form>
+      <div class="chips scroller" id="chips" role="group" aria-label="Filtrer par catégorie"></div>
+      <div class="result-line">
+        <span id="result-count" role="status" aria-live="polite"></span>
+        <button class="sort-btn" type="button" id="sort-label"><i data-icon="sort"></i><span>Plus récents</span></button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="shop-empty" hidden>
+        <span class="empty__icon"><i data-icon="search"></i></span>
+        <h2 id="shop-empty-title">Aucun produit trouvé</h2>
+        <p id="shop-empty-text">Essayez une autre catégorie ou un autre mot-clé.</p>
+        <button class="btn btn--primary" type="button" id="shop-reset">Tout afficher</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Favoris ============ -->
+  <section class="view" data-view="favoris" aria-labelledby="fav-title" hidden>
+    <div class="appbar">
+      <div class="wrap appbar__in">
+        <a class="icon-btn icon-btn--flat back-btn" href="#accueil" aria-label="Retour à l’accueil"><i data-icon="back"></i></a>
+        <h1 class="appbar__title" id="fav-title">Favoris</h1>
+        <span class="icon-btn icon-btn--flat" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="result-line" id="fav-count" role="status" aria-live="polite"></p>
+      <div class="grid" id="fav-grid"></div>
+      <div class="empty" id="fav-empty" hidden>
+        <span class="empty__icon"><i data-icon="heart"></i></span>
+        <h2>Aucun favori pour l’instant</h2>
+        <p>Touchez le cœur d’un produit pour le retrouver ici.</p>
+        <a class="btn btn--primary" href="#boutique">Découvrir la boutique</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#accueil" data-nav="accueil"><i data-icon="home"></i><span>Accueil</span></a>
+  <a href="#boutique" data-nav="boutique"><i data-icon="grid"></i><span>Boutique</span></a>
+  <a href="#favoris" data-nav="favoris"><i data-icon="heart"></i><span>Favoris</span><b class="badge" data-fav-count hidden></b></a>
+</nav>
+
+<dialog class="sheet" id="sort-sheet" aria-labelledby="sort-title">
+  <form method="dialog">
+    <div class="sheet__grip"></div>
+    <h2 id="sort-title">Trier par</h2>
+    <label class="opt">Plus récents<input type="radio" name="sort" value="recent" checked></label>
+    <label class="opt">Prix croissant<input type="radio" name="sort" value="asc"></label>
+    <label class="opt">Prix décroissant<input type="radio" name="sort" value="desc"></label>
+    <button class="btn btn--primary" value="close">Fermer</button>
+  </form>
+</dialog>
+
+<script type="module" src="shop.js"></script>
+</body>
+</html>

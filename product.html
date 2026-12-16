@@ -1,1 +1,102 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reprise · Produit</title><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="./">↻ Reprise</a><a href="./">Retour au catalogue</a></header><main><p><a href="./">← Tous les produits</a></p><p id="status" class="status">Chargement de la fiche…</p><article id="product" class="product-detail" hidden><div class="product-gallery"><div id="thumbs" class="thumbs"></div><img id="hero-image" alt=""></div><div class="product-copy"><p class="eyebrow">Fiche produit</p><h1 id="title"></h1><p id="description"></p><strong id="price" class="product-price"></strong><p class="small">Prix affiché en FCFA. Photos et état vérifiés avant mise en ligne.</p><a id="whatsapp" class="whatsapp" target="_blank" rel="noopener">Discuter sur WhatsApp</a></div></article></main><script type="module" src="product.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f2f4">
+<title>Reprise · Produit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2324395b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 16a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M24.1 7.6v5h-5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body class="page-product">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="./"><span class="brand__mark"><i data-icon="mark"></i></span>Reprise</a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="./#accueil">Accueil</a>
+      <a href="./#boutique">Boutique</a>
+      <a href="./#favoris">Favoris <span class="count" data-fav-count hidden></span></a>
+    </nav>
+    <a class="icon-btn header-contact" data-whatsapp="Bonjour Reprise, j’ai une question." aria-label="Nous écrire sur WhatsApp"><i data-icon="chat"></i></a>
+  </div>
+</header>
+
+<div class="appbar">
+  <div class="wrap appbar__in">
+    <a class="icon-btn icon-btn--flat back-btn" id="back" href="./#boutique" aria-label="Retour"><i data-icon="back"></i></a>
+    <span class="appbar__spacer"></span>
+    <div class="appbar__end">
+      <button class="icon-btn icon-btn--flat" type="button" id="share" aria-label="Partager ce produit"><i data-icon="share"></i></button>
+      <button class="icon-btn icon-btn--flat" type="button" id="fav" aria-label="Ajouter aux favoris" disabled><i data-icon="heart"></i></button>
+    </div>
+  </div>
+</div>
+
+<main id="contenu" class="wrap product">
+  <div id="loading" aria-hidden="true">
+    <div class="loading-stage skel"></div>
+    <div class="loading-lines"><div class="skel skel-line skel-line--short"></div><div class="skel skel-line"></div><div class="skel skel-line skel-line--short"></div></div>
+  </div>
+  <p id="status" class="sr-only" role="status">Chargement de la fiche…</p>
+
+  <div class="empty" id="error" hidden>
+    <span class="empty__icon"><i data-icon="search"></i></span>
+    <h2 id="error-title">Produit introuvable</h2>
+    <p id="error-text">Ce produit n’est peut-être plus disponible.</p>
+    <a class="btn btn--primary" href="./#boutique">Voir la boutique</a>
+  </div>
+
+  <article id="product" class="product__grid" hidden>
+    <div class="gallery">
+      <div class="gallery__stage" id="stage">
+        <div class="gallery__track" id="track" aria-label="Photos du produit"></div>
+        <div class="gallery__dots" id="dots" aria-hidden="true"></div>
+        <button class="icon-btn gallery__zoom" type="button" id="zoom" aria-label="Agrandir la photo"><i data-icon="expand"></i></button>
+        <span class="gallery__count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="thumbs scroller" id="thumbs" aria-label="Choisir une photo"></div>
+    </div>
+
+    <div class="info">
+      <span class="info__kicker" id="category"></span>
+      <h1 id="title"></h1>
+      <div class="info__price-row">
+        <strong class="price-big" id="price"></strong>
+        <span class="pill"><i data-icon="check"></i>Occasion vérifiée</span>
+      </div>
+      <div class="desc">
+        <h2>Description</h2>
+        <p id="description"></p>
+      </div>
+      <ul class="perks" aria-label="Nos engagements">
+        <li class="perk"><span class="perk__icon"><i data-icon="shield"></i></span><span>État<br> vérifié<small>Photos et état contrôlés avant mise en ligne</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="tag"></i></span><span>Prix<br> en FCFA<small>Le prix affiché est le prix de vente</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="chat"></i></span><span>Conseil<br> WhatsApp<small>Une question ? On vous répond directement</small></span></li>
+      </ul>
+      <div class="buy">
+        <a class="btn btn--ghost" id="ask" target="_blank" rel="noopener">Une question ?</a>
+        <a class="btn btn--primary" id="order" target="_blank" rel="noopener"><i data-icon="chat"></i>Commander</a>
+      </div>
+      <p class="buy-note">Les deux boutons ouvrent une conversation WhatsApp avec le nom et le prix du produit.</p>
+    </div>
+  </article>
+
+  <section class="section" id="related-section" aria-labelledby="titre-related" hidden>
+    <div class="section-head"><h2 id="titre-related">Vous aimerez aussi</h2><a class="link-more" href="./#boutique">Voir tout <i data-icon="arrow"></i></a></div>
+    <div class="rail scroller" id="related"></div>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer" aria-label="Photos en plein écran">
+  <button class="icon-btn viewer__close" type="button" id="viewer-close" aria-label="Fermer"><i data-icon="close"></i></button>
+  <button class="icon-btn viewer__prev" type="button" id="viewer-prev" aria-label="Photo précédente"><i data-icon="back"></i></button>
+  <button class="icon-btn viewer__next" type="button" id="viewer-next" aria-label="Photo suivante"><i data-icon="next"></i></button>
+  <div class="viewer__track" id="viewer-track"></div>
+  <span class="viewer__count" id="viewer-count" aria-live="polite"></span>
+</dialog>
+
+<script type="module" src="product.js"></script>
+</body>
+</html>
