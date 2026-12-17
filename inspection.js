@@ -10,9 +10,50 @@ export const inspectionGroups = [
     ['warranty','Garantie constructeur'],['source_type','Source de l’annonce']]}
 ];
 
+// Le score esthétique du fournisseur est présenté sur 100. Il est distinct de la santé de la batterie.
+export function appearanceScore(item) {
+  const value = String(item?.inspection?.appearance_grade ?? '').trim();
+  if (!/^\d{1,3}$/.test(value)) return null;
+  const score = Number(value);
+  return score >= 0 && score <= 100 ? score : null;
+}
+
 export function gradeLabel(item) {
-  const s=item.inspection || {};
-  return [s.appearance_grade?'Aspect '+s.appearance_grade:'',s.function_grade?'Fonction '+s.function_grade:''].filter(Boolean).join(' · ') || 'Grade non renseigné';
+  const score = appearanceScore(item);
+  return score === null ? 'Grade non renseigné' : 'Grade esthétique ' + score + ' %';
+}
+
+// Repères descriptifs Reprise, à adapter aux critères du fournisseur.
+export const gradeBands = [
+  [70, 74, 'État marqué', 'Rayures et traces d’usage visibles sur plusieurs parties de la coque.'],
+  [75, 79, 'Bon état', 'Traces d’usage visibles, avec de possibles rayures ou petits chocs sur la coque.'],
+  [80, 84, 'Bon état esthétique', 'Quelques rayures ou marques visibles à l’examen de l’appareil.'],
+  [85, 89, 'Très bon état', 'Traces légères d’utilisation, généralement localisées sur la coque.'],
+  [90, 94, 'Excellent état', 'Peu de traces visibles, surtout sous une lumière directe.'],
+  [95, 99, 'Quasi neuf', 'Très légères traces possibles, difficiles à remarquer à distance normale.'],
+  [100, 100, 'Aspect impeccable', 'Aucune trace visible selon le score indiqué. Ce grade ne garantit pas un appareil neuf.']
+];
+
+export function renderGradeGuide(container, item) {
+  const score = appearanceScore(item);
+  container.replaceChildren();
+  for (const [min, max, label, description] of gradeBands) {
+    const row = document.createElement('li');
+    row.className = 'grade-guide__row';
+    const current = score !== null && score >= min && score <= max;
+    if (current) row.classList.add('is-current');
+    const range = document.createElement('span');
+    range.className = 'grade-guide__range';
+    range.textContent = min === max ? min + ' %' : min + '–' + max + ' %';
+    const detail = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = label + (current ? ' · Ce produit' : '');
+    const text = document.createElement('p');
+    text.textContent = description;
+    detail.append(title, text);
+    row.append(range, detail);
+    container.append(row);
+  }
 }
 
 export function fillInspectionEditor(container, data={}) {

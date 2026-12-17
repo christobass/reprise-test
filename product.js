@@ -3,7 +3,7 @@ import {
   icon, hydrateIcons, h, photo, productCard, favoriteButton, refreshFavorites, setupWhatsappLinks, toast,
   stagger, seals, routes, reveal
 } from './common.js';
-import {renderInspection} from './inspection.js';
+import {renderInspection, gradeLabel, renderGradeGuide} from './inspection.js';
 
 hydrateIcons();
 setupWhatsappLinks();
@@ -41,6 +41,9 @@ function render(item, images) {
   $('category').innerHTML = icon(info ? info.icon : 'tag');
   $('category').append(item.category);
   $('title').textContent = item.title;
+  $('product-grade').textContent = gradeLabel(item);
+  renderGradeGuide($('grade-guide-list'), item);
+  $('grade-guide').hidden = false;
   countUp($('price'), item.price_xof);
   $('description').textContent = item.description || 'Produit d’occasion sélectionné avec soin.';
   renderInspection($('inspection-data'), item.inspection || {});

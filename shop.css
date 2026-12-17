@@ -545,3 +545,83 @@ img.broken { display: none; }
   .badge, .top-nav .count { color: var(--black); }
   .opt input:checked { border-color: var(--lime); }
 }
+
+/* Accueil toujours clair, quel que soit le thème du système. */
+html:has(body[data-view="accueil"]) { background: #fff; color-scheme: light; }
+body[data-view="accueil"] {
+  color-scheme: light;
+  --bg: #fff;
+  --card: #fff;
+  --plate: #e7e9ed;
+  --ink: #0d0f13;
+  --ink-soft: #3a3f48;
+  --muted: #646a75;
+  --line: #dfe2e7;
+  --header-bg: rgba(255, 255, 255, .96);
+  background: #fff;
+  color: var(--ink);
+}
+body[data-view="accueil"] :focus-visible { outline-color: #0d0f13; }
+
+/* Le grade reste lisible sur les photos et dans les fiches. */
+.p-card__badge {
+  max-width: calc(100% - 16px);
+  background: #c8f03a;
+  color: #0d0f13;
+  font-size: 13px;
+  font-weight: 850;
+}
+.feature__grade {
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #c8f03a;
+  color: #0d0f13;
+  line-height: 1.4;
+}
+.feature--dark .feature__grade { background: #0d0f13; color: #fff; }
+.product-grade {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #c8f03a;
+  color: #0d0f13;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.4;
+}
+.grade-guide {
+  margin-top: 36px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.grade-guide h2 { font-size: clamp(22px, 3vw, 30px); }
+.grade-guide > p { margin-top: 12px; max-width: 75ch; color: var(--ink-soft); line-height: 1.6; }
+.grade-guide__list { display: grid; gap: 8px; margin-top: 20px; }
+.grade-guide__row {
+  display: grid;
+  grid-template-columns: minmax(88px, 110px) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.grade-guide__row.is-current { border-color: #657b16; box-shadow: inset 3px 0 #657b16; }
+.grade-guide__range {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #c8f03a;
+  color: #0d0f13;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.grade-guide__row p { margin-top: 3px; color: var(--ink-soft); line-height: 1.55; }
+.grade-guide__note { font-size: 14px; }
+@media (prefers-color-scheme: dark) {
+  .grade-guide__row.is-current { border-color: #c8f03a; box-shadow: inset 3px 0 #c8f03a; }
+}
