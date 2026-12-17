@@ -1,10 +1,14 @@
 import {
   connect, fetchProducts, signCovers, CATEGORIES, categoryInfo, money, productUrl, fold, plural,
-  icon, hydrateIcons, h, photo, productCard, skeletonCard, favorites, refreshFavorites, setupWhatsappLinks
+  icon, hydrateIcons, h, photo, productCard, skeletonCard, favorites, refreshFavorites, setupWhatsappLinks,
+  reveal, stagger, seals, routes
 } from './common.js';
 
 hydrateIcons();
 setupWhatsappLinks();
+reveal();
+seals();
+routes();
 
 const $ = id => document.getElementById(id);
 const SORTS = {recent: 'Plus récents', asc: 'Prix croissant', desc: 'Prix décroissant'};
@@ -104,6 +108,8 @@ function renderHome() {
   ]));
   const news = state.items.slice(3, 13);
   $('news').replaceChildren(...news.map(productCard));
+  stagger($('featured'));
+  stagger($('news'));
   $('news-section').hidden = !news.length;
   updateDots();
 }
@@ -202,6 +208,7 @@ function renderShop() {
   const q = state.q.trim();
   $('result-count').textContent = q ? plural(list.length, 'résultat') + ' pour « ' + q + ' »' : plural(list.length, 'produit');
   $('grid').replaceChildren(...list.map(item => cardOf(shopCards, item)));
+  stagger($('grid'));
   $('shop-empty').hidden = list.length > 0;
   if (!list.length) {
     const nothing = !state.items.length;
@@ -224,6 +231,7 @@ function renderFavorites() {
   const list = favorites.ids().map(id => state.items.find(item => item.id === id)).filter(Boolean);
   $('fav-count').textContent = list.length ? plural(list.length, 'produit') + ' enregistré' + (list.length > 1 ? 's' : '') + ' sur cet appareil' : '';
   $('fav-grid').replaceChildren(...list.map(item => cardOf(favoriteCards, item)));
+  stagger($('fav-grid'));
   $('fav-empty').hidden = list.length > 0;
 }
 addEventListener('favorites:change', () => { if (state.view === 'favoris') renderFavorites(); });

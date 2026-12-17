@@ -64,22 +64,49 @@
       <h1 id="title"></h1>
       <div class="info__price-row">
         <strong class="price-big" id="price"></strong>
-        <span class="pill"><i data-icon="check"></i>Occasion vérifiée</span>
+        <span class="pill"><i data-icon="check"></i>Reconditionné certifié</span>
       </div>
+      <section class="pay" aria-labelledby="titre-pay">
+        <div class="pay__head"><h2 id="titre-pay"><i data-icon="wallet"></i>Paiement en deux fois</h2><span>75 % / 25 %</span></div>
+        <div class="pay__bar" aria-hidden="true"><span class="pay__fill"></span></div>
+        <div class="pay__row">
+          <div class="pay__part pay__part--now"><span>À la commande · 75 %</span><strong id="pay-now"></strong></div>
+          <div class="pay__part"><span>À la réception · 25 %</span><strong id="pay-later"></strong></div>
+        </div>
+      </section>
       <div class="desc">
         <h2>Description</h2>
         <p id="description"></p>
       </div>
-      <ul class="perks" aria-label="Nos engagements">
-        <li class="perk"><span class="perk__icon"><i data-icon="shield"></i></span><span>État<br> vérifié<small>Photos et état contrôlés avant mise en ligne</small></span></li>
-        <li class="perk"><span class="perk__icon"><i data-icon="tag"></i></span><span>Prix<br> en FCFA<small>Le prix affiché est le prix de vente</small></span></li>
-        <li class="perk"><span class="perk__icon"><i data-icon="chat"></i></span><span>Conseil<br> WhatsApp<small>Une question ? On vous répond directement</small></span></li>
-      </ul>
+      <section class="protect" aria-labelledby="titre-protect">
+        <div class="protect__head">
+          <div class="protect__seal" data-seal data-seal-size="small" aria-hidden="true">
+            <svg class="assure__fallback" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#0d0f13" stroke="#c8f03a" stroke-width="6"/><path d="m40 61 13 13 27-28" fill="none" stroke="#c8f03a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div><h2 id="titre-protect">Votre achat est protégé</h2><p>Reconditionné, certifié et garanti par Reprise.</p></div>
+        </div>
+        <ul class="protect__list" data-reveal>
+          <li><i data-icon="shield"></i><span><b>Vérifié et certifié</b>Inspecté avant sa mise en vente</span></li>
+          <li><i data-icon="check"></i><span><b>Testé avant expédition</b>Dernier contrôle juste avant l’envoi</span></li>
+          <li><i data-icon="warranty"></i><span><b>Vendu sous garantie</b>Conditions détaillées sur WhatsApp</span></li>
+        </ul>
+      </section>
+      <section class="ship ship--compact" aria-labelledby="titre-ship" data-reveal>
+        <div class="ship__scene" data-route data-route-size="small">
+          <div class="ship__head">
+            <span class="ship__kicker"><i data-icon="plane"></i>Fret aérien</span>
+            <h2 id="titre-ship">Livré en 21 à 28 jours</h2>
+            <p>Expédié par avion depuis la Chine jusqu’au Burkina Faso.</p>
+          </div>
+          <span class="route__pin route__pin--from">Chine</span>
+          <span class="route__pin route__pin--to">Burkina Faso</span>
+        </div>
+      </section>
       <div class="buy">
         <a class="btn btn--ghost" id="ask" target="_blank" rel="noopener">Une question ?</a>
         <a class="btn btn--primary" id="order" target="_blank" rel="noopener"><i data-icon="chat"></i>Commander</a>
       </div>
-      <p class="buy-note">Les deux boutons ouvrent une conversation WhatsApp avec le nom et le prix du produit.</p>
+      <p class="buy-note">Les deux boutons ouvrent une conversation WhatsApp avec le nom et le prix du produit. Paiement : 75 % à la commande, 25 % à la réception. Livraison en 21 à 28 jours. Demandez-nous la durée et les conditions de garantie de cet appareil.</p>
     </div>
   </article>
 

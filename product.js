@@ -1,6 +1,7 @@
 import {
-  connect, fetchProducts, signCovers, categoryOf, categoryInfo, money, whatsapp,
-  icon, hydrateIcons, h, photo, productCard, favoriteButton, refreshFavorites, setupWhatsappLinks, toast
+  connect, fetchProducts, split, signCovers, categoryOf, categoryInfo, money, whatsapp,
+  icon, hydrateIcons, h, photo, productCard, favoriteButton, refreshFavorites, setupWhatsappLinks, toast,
+  stagger, seals, routes, reveal
 } from './common.js';
 
 hydrateIcons();
@@ -39,12 +40,17 @@ function render(item, images) {
   $('category').innerHTML = icon(info ? info.icon : 'tag');
   $('category').append(item.category);
   $('title').textContent = item.title;
-  $('price').textContent = price;
+  countUp($('price'), item.price_xof);
   $('description').textContent = item.description || 'Produit d’occasion sélectionné avec soin.';
 
   const link = location.href;
   $('ask').href = whatsapp('Bonjour, je suis intéressé(e) par le produit « ' + item.title + ' » (' + price + '). Pouvez-vous me renseigner ?\n' + link);
-  $('order').href = whatsapp('Bonjour, je souhaite commander « ' + item.title + ' » au prix de ' + price + '. Est-il toujours disponible ?\n' + link);
+  const parts = split(item.price_xof);
+  $('pay-now').textContent = money(parts.now);
+  $('pay-later').textContent = money(parts.later);
+  $('order').href = whatsapp('Bonjour, je souhaite commander « ' + item.title + ' » au prix de ' + price + '.\n'
+    + 'Paiement : 75 % à la commande (' + money(parts.now) + '), 25 % à la réception (' + money(parts.later) + ').\n'
+    + 'Est-il toujours disponible ?\n' + link);
 
   const fav = $('fav');
   fav.disabled = false;
@@ -63,6 +69,27 @@ function render(item, images) {
   $('loading').hidden = true;
   $('status').textContent = 'Fiche chargée : ' + item.title;
   $('product').hidden = false;
+  stagger(document.querySelector('.info'));
+  stagger($('thumbs'));
+  seals();
+  routes();
+  reveal();
+}
+
+// Le prix défile rapidement jusqu'à sa valeur (affiché directement si moins d'animations).
+function countUp(node, value) {
+  const n = Number(value) || 0;
+  node.textContent = money(n);
+  if (reduceMotion || n < 1000) return;
+  const start = performance.now(), duration = 900;
+  const step = now => {
+    const k = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - k, 3);
+    node.textContent = money(k < 1 ? Math.round(n * eased / 500) * 500 : n);
+    if (k < 1) requestAnimationFrame(step);
+    else node.classList.add('is-done');
+  };
+  requestAnimationFrame(step);
 }
 
 /* ---------- Galerie ---------- */
@@ -154,6 +181,7 @@ async function related(api, item) {
   if (!list.length) return;
   await signCovers(api, list);
   $('related').append(...list.map(productCard));
+  stagger($('related'));
   $('related-section').hidden = false;
 }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1f2f4">
-<meta name="description" content="Reprise · appareils d’occasion contrôlés au Burkina Faso : smartphones, tablettes, montres, ordinateurs. Prix en FCFA.">
+<meta name="description" content="Reprise · appareils d’occasion reconditionnés, testés et vendus sous garantie au Burkina Faso : smartphones, tablettes, montres, ordinateurs. Prix en FCFA.">
 <title>Reprise · Boutique</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2324395b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 16a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M24.1 7.6v5h-5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="shop.css">
@@ -32,7 +32,13 @@
     <div class="wrap">
       <div class="intro">
         <h1 id="titre-accueil">La sélection d’occasion</h1>
-        <p>Appareils contrôlés au Burkina Faso · Prix en FCFA</p>
+        <p>Reconditionnés, testés et garantis · Burkina Faso</p>
+        <ul class="trust-tags" aria-label="Nos garanties">
+          <li><i data-icon="shield"></i>Certifié</li>
+          <li><i data-icon="check"></i>Testé avant envoi</li>
+          <li><i data-icon="warranty"></i>Garanti</li>
+          <li><i data-icon="plane"></i>Livré en 21 à 28 jours</li>
+        </ul>
       </div>
 
       <form class="search search--home" id="home-search" role="search">
@@ -52,21 +58,55 @@
         <div class="dots" id="featured-dots" aria-hidden="true"></div>
       </section>
 
-      <ul class="perks" aria-label="Nos engagements">
-        <li class="perk"><span class="perk__icon"><i data-icon="shield"></i></span><span>État<br> vérifié<small>Photos et état contrôlés avant mise en ligne</small></span></li>
-        <li class="perk"><span class="perk__icon"><i data-icon="tag"></i></span><span>Prix<br> en FCFA<small>Le prix affiché est le prix de vente</small></span></li>
-        <li class="perk"><span class="perk__icon"><i data-icon="chat"></i></span><span>Conseil<br> WhatsApp<small>Une question ? On vous répond directement</small></span></li>
+      <ul class="perks" aria-label="Nos engagements" data-reveal>
+        <li class="perk"><span class="perk__icon"><i data-icon="shield"></i></span><span>Vérifié<br> et certifié<small>Chaque appareil est inspecté avant sa mise en vente</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="check"></i></span><span>Testé avant<br> expédition<small>Un dernier contrôle juste avant l’envoi</small></span></li>
+        <li class="perk"><span class="perk__icon"><i data-icon="warranty"></i></span><span>Vendu sous<br> garantie<small>Votre achat reste couvert après la livraison</small></span></li>
       </ul>
+
+      <section class="ship" aria-labelledby="titre-ship" data-reveal>
+        <div class="ship__scene" data-route>
+          <div class="ship__head">
+            <span class="ship__kicker"><i data-icon="plane"></i>Fret aérien</span>
+            <h2 id="titre-ship">De la Chine<br> au <em>Burkina Faso</em></h2>
+            <p>Votre appareil voyage en avion et arrive chez vous en <strong>21 à 28 jours</strong>.</p>
+          </div>
+          <span class="route__pin route__pin--from">Chine</span>
+          <span class="route__pin route__pin--to">Burkina Faso</span>
+          <span class="route__badge"><i data-icon="clock"></i>21 à 28 jours</span>
+        </div>
+        <ul class="ship__services" aria-label="Commande, livraison et paiement">
+          <li><span class="svc"><i data-icon="wallet"></i></span><span><b>75 % à la commande</b>Acompte pour lancer l’achat</span></li>
+          <li><span class="svc"><i data-icon="plane"></i></span><span><b>Fret aérien</b>Expédié depuis la Chine</span></li>
+          <li><span class="svc"><i data-icon="clock"></i></span><span><b>21 à 28 jours</b>Livré au Burkina Faso</span></li>
+          <li><span class="svc"><i data-icon="box"></i></span><span><b>25 % à la réception</b>Le solde, une fois l’appareil reçu</span></li>
+        </ul>
+      </section>
 
       <section class="section" id="news-section" aria-labelledby="titre-nouveautes" hidden>
         <div class="section-head"><h2 id="titre-nouveautes">Nouveautés</h2><a class="link-more" href="#boutique">Voir tout <i data-icon="arrow"></i></a></div>
         <div class="rail scroller" id="news"></div>
       </section>
 
-      <aside class="cta" aria-labelledby="titre-contact">
-        <span class="cta__kicker"><i data-icon="chat"></i>Conseil personnalisé</span>
+      <section class="assure" aria-labelledby="titre-assure" data-reveal>
+        <div class="assure__seal" data-seal aria-hidden="true">
+          <svg class="assure__fallback" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#0d0f13" stroke="#c8f03a" stroke-width="6"/><circle cx="60" cy="60" r="42" fill="none" stroke="#c8f03a" stroke-width="1.5" stroke-dasharray="3 4"/><path d="m40 61 13 13 27-28" fill="none" stroke="#c8f03a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="assure__text">
+          <span class="assure__kicker"><i data-icon="shield"></i>Reconditionné &amp; certifié</span>
+          <h2 id="titre-assure">Vérifié. Testé. Garanti.</h2>
+          <p>Nos appareils sont d’occasion, mais jamais vendus au hasard. Voici ce que nous faisons avant qu’un produit arrive chez vous.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal><span class="step__n">1</span><span><b>Vérification complète</b>État, écran et fonctions principales sont contrôlés, puis l’appareil est certifié.</span></li>
+          <li class="step" data-reveal><span class="step__n">2</span><span><b>Test avant expédition</b>L’appareil est retesté juste avant l’envoi : vous recevez ce que vous avez vu.</span></li>
+          <li class="step" data-reveal><span class="step__n">3</span><span><b>Vendu sous garantie</b>Un souci couvert par la garantie ? Écrivez-nous sur WhatsApp, on s’en occupe.</span></li>
+        </ol>
+      </section>
+
+      <aside class="cta" aria-labelledby="titre-contact" data-reveal>
         <h2 id="titre-contact">Une question sur un appareil ?</h2>
-        <p>État, accessoires, disponibilité : écrivez-nous, nous vous répondons sur WhatsApp.</p>
+        <p>État, garantie, livraison, paiement, disponibilité : écrivez-nous, nous vous répondons sur WhatsApp.</p>
         <a class="btn btn--peach" data-whatsapp="Bonjour Reprise, j’ai une question sur un appareil.">Écrire sur WhatsApp <i data-icon="arrow"></i></a>
       </aside>
 

@@ -8,6 +8,9 @@ export const money = n => Number(n).toLocaleString('fr-FR') + ' FCFA';
 export const productUrl = id => 'product.html?id=' + encodeURIComponent(id);
 export const whatsapp = text => 'https://wa.me/' + config.whatsappNumber + (text ? '?text=' + encodeURIComponent(text) : '');
 export const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Conditions d'achat : 75 % à la commande, le reste à la réception.
+export const DEPOSIT = .75;
+export const split = price => { const now = Math.round(Number(price) * DEPOSIT); return {now, later: Number(price) - now}; };
 export const plural = (n, word) => n + ' ' + word + (n > 1 ? 's' : '');
 
 export const CATEGORIES = [
@@ -76,6 +79,11 @@ const PATHS = {
   video: '<rect x="2.8" y="6.2" width="12.4" height="11.6" rx="2.4"/><path d="m15.2 10.2 5.6-3.2v10l-5.6-3.2"/>',
   expand: '<path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/>',
   close: '<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>',
+  warranty: '<circle cx="12" cy="9.2" r="5.6"/><path d="m9.4 14.1-1.6 6.6 4.2-2.3 4.2 2.3-1.6-6.6"/><path d="m9.7 9.3 1.6 1.6 3-3.1"/>',
+  plane: '<path d="M21 15.6v-1.8l-7.6-4.8V4.3a1.4 1.4 0 0 0-2.8 0V9L3 13.8v1.8l7.6-2.4v4.9l-2 1.5v1.3l3.4-1 3.4 1v-1.3l-2-1.5v-4.9z"/>',
+  wallet: '<rect x="3.2" y="6.4" width="17.6" height="13" rx="2.6"/><path d="M15.6 13h5.2"/><path d="M5.6 6.4 15 3.5a1.4 1.4 0 0 1 1.8 1.3v1.6"/>',
+  box: '<path d="M3.8 7.6 12 3.6l8.2 4v8.8L12 20.4l-8.2-4z"/><path d="m3.8 7.6 8.2 4 8.2-4M12 11.6v8.8"/>',
+  clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/>',
   check: '<circle cx="12" cy="12" r="8.6"/><path d="m8.6 12.2 2.3 2.3 4.5-4.6"/>',
   sort: '<path d="M7 4.5v15M3.8 7.7 7 4.5l3.2 3.2M17 19.5v-15M13.8 16.3l3.2 3.2 3.2-3.2"/>'
 };
@@ -182,7 +190,10 @@ export function favoriteButton(item, button = h('button', {type: 'button', class
   button.addEventListener('click', event => {
     event.preventDefault();
     event.stopPropagation();
-    toast(favorites.toggle(item.id) ? 'Ajouté aux favoris' : 'Retiré des favoris');
+    const added = favorites.toggle(item.id);
+    button.classList.remove('pop');
+    if (added) { void button.offsetWidth; button.classList.add('pop'); }
+    toast(added ? 'Ajouté aux favoris' : 'Retiré des favoris');
   });
   paintFavorite(button, readFavorites());
   return button;
@@ -194,7 +205,8 @@ export function productCard(item) {
   const info = categoryInfo(item.category);
   return h('article', {class: 'p-card'},
     h('a', {class: 'p-card__link', href: productUrl(item.id)},
-      h('div', {class: 'p-card__media'}, photo(item.cover)),
+      h('div', {class: 'p-card__media'}, photo(item.cover),
+        h('span', {class: 'p-card__badge', html: icon('check') + 'Certifié'})),
       h('div', {class: 'p-card__body'},
         h('h3', {class: 'p-card__title', text: item.title}),
         h('p', {class: 'p-card__meta', text: info ? info.short : item.category}),
@@ -206,4 +218,64 @@ export function skeletonCard() {
   return h('div', {class: 'p-card p-card--skel', 'aria-hidden': 'true'},
     h('div', {class: 'p-card__media skel'}),
     h('div', {class: 'p-card__body'}, h('div', {class: 'skel skel-line'}), h('div', {class: 'skel skel-line skel-line--short'})));
+}
+
+/* ---------- Animations légères ---------- */
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) document.documentElement.classList.add('anim');
+
+// Fait apparaître en douceur les blocs marqués data-reveal quand ils arrivent à l'écran
+// (ou qu'on les a déjà dépassés, par exemple après un défilement rapide).
+let pending = [], ticking = false;
+function checkReveal() {
+  ticking = false;
+  const limit = innerHeight * .92;
+  pending = pending.filter(n => {
+    if (n.getClientRects().length && n.getBoundingClientRect().top < limit) { n.classList.add('is-in'); return false; }
+    return true;
+  });
+}
+const queueReveal = () => { if (!ticking) { ticking = true; requestAnimationFrame(checkReveal); } };
+export function reveal(root = document) {
+  const nodes = [...root.querySelectorAll('[data-reveal]:not(.is-in)')];
+  if (calm) { nodes.forEach(n => n.classList.add('is-in')); return; }
+  if (!pending.length && nodes.length) {
+    addEventListener('scroll', queueReveal, {passive: true});
+    addEventListener('resize', queueReveal);
+    addEventListener('hashchange', () => setTimeout(queueReveal, 50));
+  }
+  pending.push(...nodes);
+  queueReveal();
+}
+
+// Numérote les cartes d'une liste pour les faire entrer l'une après l'autre.
+export function stagger(list) {
+  [...list.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 9)));
+}
+
+// Charge le sceau 3D (Three.js) seulement quand un sceau approche de l'écran.
+export function seals() {
+  const nodes = [...document.querySelectorAll('[data-seal]')];
+  if (!nodes.length || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(entries => {
+    const near = entries.filter(e => e.isIntersecting).map(e => e.target);
+    if (!near.length) return;
+    near.forEach(n => watch.unobserve(n));
+    import('./seal3d.js').then(m => near.forEach(m.mountSeal)).catch(() => {});
+  }, {rootMargin: '300px 0px'});
+  nodes.forEach(n => watch.observe(n));
+}
+
+// Charge l'animation « Chine → Burkina Faso » quand elle approche de l'écran.
+export function routes() {
+  const nodes = [...document.querySelectorAll('[data-route]')];
+  if (!nodes.length || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(entries => {
+    const near = entries.filter(e => e.isIntersecting).map(e => e.target);
+    if (!near.length) return;
+    near.forEach(n => watch.unobserve(n));
+    import('./route.js').then(m => near.forEach(m.mountRoute)).catch(() => {});
+  }, {rootMargin: '300px 0px'});
+  nodes.forEach(n => watch.observe(n));
 }
