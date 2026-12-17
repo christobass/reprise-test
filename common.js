@@ -19,20 +19,23 @@ export const CATEGORIES = [
   {name: 'Tablettes', short: 'Tablettes', icon: 'tablet'},
   {name: 'Cartes graphiques', short: 'Cartes GPU', icon: 'gpu'},
   {name: 'Ordinateurs portables', short: 'PC portables', icon: 'laptop'},
-  {name: 'Caméras et appareils vidéo', short: 'Caméras', icon: 'video'}
+  {name: 'Caméras et appareils vidéo', short: 'Caméras', icon: 'video'},
+  {name: 'Autres', short: 'Autres', icon: 'box'}
 ];
 export const categoryInfo = name => CATEGORIES.find(c => c.name === name);
 export const categoryOf = item => {
+  if (categoryInfo(item.category)) return item.category;
   const text = (item.title + ' ' + (item.description || '')).toLowerCase();
   if (/montre|watch|bracelet/.test(text)) return 'Montres connectées';
   if (/tablette|ipad|tablet|matepad|mediapad|galaxy tab|\bpad\b/.test(text)) return 'Tablettes';
   if (/carte graphique|gpu|geforce|radeon|rtx|gtx/.test(text)) return 'Cartes graphiques';
   if (/ordinateur portable|laptop|macbook|thinkpad|notebook|pc portable/.test(text)) return 'Ordinateurs portables';
   if (/caméra|camera|caméscope|camescope|appareil photo|video|vidéo|gopro/.test(text)) return 'Caméras et appareils vidéo';
-  return 'Smartphones';
+  if (/smartphone|iphone|redmi|galaxy s|pixel \d|\bphone\b/.test(text)) return 'Smartphones';
+  return 'Autres';
 };
 
-const FIELDS = 'id,title,description,price_xof,photos,published_at';
+const FIELDS = 'id,title,description,price_xof,photos,published_at,category';
 
 /** Produits publiés, du plus récent au plus ancien. `extra` complète la requête (filtres, limite). */
 export async function fetchProducts(api, extra = '&limit=100') {

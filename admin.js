@@ -35,7 +35,7 @@ function openDraft(d){
   $('supplier').textContent='Prix fournisseur relevé · '+Number(d.supplier_price_cny).toLocaleString('fr-FR')+' CNY';
   $('source').href=d.source_url;$('hide').hidden=!d.online;
   $('source-details').hidden=d.source!=='1688';$('source-data').textContent=JSON.stringify(d.source_details||{},null,2);
-  const fields={title:d.title,description:d.description,actual:d.actual_price_cny??d.supplier_price_cny,shipping:d.shipping,
+  const fields={title:d.title,description:d.description,category:d.category||'Autres',actual:d.actual_price_cny??d.supplier_price_cny,shipping:d.shipping,
     weight:d.weight_kg,volume:d.volume_m3,override:d.requested_price_xof};
   for(const [name,value] of Object.entries(fields))form.elements[name].value=value??'';
   $('notes').replaceChildren(...d.notes.filter(n=>typeof n==='string').map(n=>{const li=document.createElement('li');li.textContent=n;return li}));
@@ -69,9 +69,9 @@ async function review(action){
   const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
   try{
     const previous=selected;
-    await api.rpc('reprise_review',{p_ref:previous.ref,p_revision:previous.revision,p_title:v.title.value.trim(),
+    await api.rpc('reprise_review_categorized',{p_ref:previous.ref,p_revision:previous.revision,p_title:v.title.value.trim(),
       p_description:v.description.value.trim(),p_actual_price:num('actual'),p_shipping:v.shipping.value,p_weight:num('weight'),
-      p_volume:num('volume'),p_public_price:num('override'),p_action:action});
+      p_volume:num('volume'),p_public_price:num('override'),p_action:action,p_category:v.category.value});
     dirty=false;await catalogue();status({publish:'Produit publié dans la boutique.',save:'Brouillon enregistré.',unpublish:'Produit retiré de la boutique.'}[action]);
   }finally{buttons.forEach(b=>b.disabled=false)}
 }
