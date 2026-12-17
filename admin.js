@@ -1,6 +1,7 @@
 import {config} from './config.js';
 import {backend} from './api.js';
 import {estimate} from './price.js';
+import {fillInspectionEditor,readInspectionEditor} from './inspection.js';
 const $=id=>document.getElementById(id), form=$('product'), settingsForm=$('settings');
 let api, settings, items=[], selected, dirty=false, fetching=false, photoGeneration=0;
 let sourceFilter='all';
@@ -38,6 +39,7 @@ function openDraft(d){
   const fields={title:d.title,description:d.description,category:d.category||'Autres',actual:d.actual_price_cny??d.supplier_price_cny,shipping:d.shipping,
     weight:d.weight_kg,volume:d.volume_m3,override:d.requested_price_xof};
   for(const [name,value] of Object.entries(fields))form.elements[name].value=value??'';
+  fillInspectionEditor($('inspection-editor'),d.inspection||{});
   $('notes').replaceChildren(...d.notes.filter(n=>typeof n==='string').map(n=>{const li=document.createElement('li');li.textContent=n;return li}));
   $('photos').replaceChildren();const generation=++photoGeneration;
   api.sign(d.photos,true).then(urls=>{
@@ -69,9 +71,9 @@ async function review(action){
   const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
   try{
     const previous=selected;
-    await api.rpc('reprise_review_categorized',{p_ref:previous.ref,p_revision:previous.revision,p_title:v.title.value.trim(),
+    await api.rpc('reprise_review_inspected',{p_ref:previous.ref,p_revision:previous.revision,p_title:v.title.value.trim(),
       p_description:v.description.value.trim(),p_actual_price:num('actual'),p_shipping:v.shipping.value,p_weight:num('weight'),
-      p_volume:num('volume'),p_public_price:num('override'),p_action:action,p_category:v.category.value});
+      p_volume:num('volume'),p_public_price:num('override'),p_action:action,p_category:v.category.value,p_specs:readInspectionEditor(form)});
     dirty=false;await catalogue();status({publish:'Produit publié dans la boutique.',save:'Brouillon enregistré.',unpublish:'Produit retiré de la boutique.'}[action]);
   }finally{buttons.forEach(b=>b.disabled=false)}
 }

@@ -1,5 +1,6 @@
 import {config} from './config.js';
 import {backend} from './api.js';
+import {gradeLabel} from './inspection.js';
 
 /* ---------- Données ---------- */
 
@@ -35,7 +36,7 @@ export const categoryOf = item => {
   return 'Autres';
 };
 
-const FIELDS = 'id,title,description,price_xof,photos,published_at,category';
+const FIELDS = 'id,title,description,price_xof,photos,published_at,category,inspection';
 
 /** Produits publiés, du plus récent au plus ancien. `extra` complète la requête (filtres, limite). */
 export async function fetchProducts(api, extra = '&limit=100') {
@@ -209,7 +210,7 @@ export function productCard(item) {
   return h('article', {class: 'p-card'},
     h('a', {class: 'p-card__link', href: productUrl(item.id)},
       h('div', {class: 'p-card__media'}, photo(item.cover),
-        h('span', {class: 'p-card__badge', html: icon('check') + 'Certifié'})),
+        h('span', {class: 'p-card__badge', text: gradeLabel(item)})),
       h('div', {class: 'p-card__body'},
         h('h3', {class: 'p-card__title', text: item.title}),
         h('p', {class: 'p-card__meta', text: info ? info.short : item.category}),

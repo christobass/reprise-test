@@ -5,3 +5,6 @@
 @media (prefers-color-scheme: dark){:root{color:#f4f0ff;background:#171320;--ink:#f4f0ff;--line:#403650;--muted:#b9aec8;--white:#211b2d}header,.panel,article,dialog,input,textarea,select,button{background:#211b2d;color:var(--ink);border-color:var(--line)}.hero{background:#302248}.category-nav button.active,.primary{background:#9c7bf0;border-color:#9c7bf0;color:#180f28}.status{color:#c9b9ee}.card strong,.money,.product-price{color:#b79cff}.whatsapp{color:#fff}.category-label{color:#b9aec8}}
 small,p.small,.eyebrow,.header-note,.category-label{color:#4b405d}
 @media (prefers-color-scheme: dark){small,p.small,.eyebrow,.header-note,.category-label{color:#d1c7df}}
+
+#inspection-editor { display: grid; gap: 8px; margin: 12px 0; }
+#inspection-editor h3 { margin: 10px 0 2px; font-size: 16px; }

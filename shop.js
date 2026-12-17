@@ -3,6 +3,7 @@ import {
   icon, hydrateIcons, h, photo, productCard, skeletonCard, favorites, refreshFavorites, setupWhatsappLinks,
   reveal, stagger, seals, routes
 } from './common.js';
+import {gradeLabel} from './inspection.js';
 
 hydrateIcons();
 setupWhatsappLinks();
@@ -86,6 +87,7 @@ function featureCard(item, dark) {
     h('div', {class: 'feature__text'},
       h('span', {class: 'feature__kicker', text: info ? info.short : item.category}),
       h('h3', {class: 'feature__title', text: item.title}),
+      h('span', {class: 'feature__grade', text: gradeLabel(item)}),
       h('span', {class: 'feature__price', text: money(item.price_xof)}),
       h('span', {class: 'round-btn', html: icon('arrow')})),
     h('div', {class: 'feature__media'}, photo(item.cover)));
