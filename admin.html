@@ -8,10 +8,10 @@
 <label>FCFA pour 1 CNY<input name="cny_to_xof" type="number" min="0.01" step="0.01" required></label><label>Marge sur vente %<input name="margin_pct" type="number" min="0" max="99.99" step="0.01" required></label>
 <label>Avion · FCFA/kg<input name="air_xof_kg" type="number" min="0" step="any" required></label><label>Bateau · FCFA/m³<input name="sea_xof_m3" type="number" min="0" step="any" required></label>
 <label>Frais supplémentaires · FCFA<input name="extras_xof" type="number" min="0" step="1" required></label><label>Livraison locale · FCFA<input name="local_xof" type="number" min="0" step="1" required></label></div><button>Enregistrer les tarifs</button></form></details>
-<div class="layout"><section><div class="display-bar"><h2>Fiches reçues</h2><button id="reload">Actualiser</button></div><div id="inbox"></div></section>
+<div class="layout"><section><div class="display-bar"><h2>Fiches reçues</h2><button id="reload">Actualiser</button></div><label>Source<select id="source-filter"><option value="all">Toutes les sources</option><option value="aihuishou">Aihuishou · Occasion</option><option value="1688">1688</option></select></label><div id="inbox"></div></section>
 <section id="editor" class="panel" hidden><form id="product">
 <h2 id="ref"></h2><p class="supplier" id="supplier"></p><a id="source" target="_blank" rel="noopener noreferrer">Ouvrir l’annonce du fournisseur</a>
-<ul id="notes"></ul><div class="strip" id="photos"></div>
+<ul id="notes"></ul><div class="strip" id="photos"></div><details id="source-details" hidden><summary>Variantes et données fournisseur</summary><pre id="source-data" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <label>Titre public<input name="title" maxlength="160" required></label><label>Description publique<textarea name="description" rows="3" maxlength="2000" required></textarea></label>
 <div class="fields">
 <label>Achat vérifié · CNY<input name="actual" type="number" min="0.01" step="0.01"></label>

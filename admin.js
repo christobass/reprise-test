@@ -3,6 +3,7 @@ import {backend} from './api.js';
 import {estimate} from './price.js';
 const $=id=>document.getElementById(id), form=$('product'), settingsForm=$('settings');
 let api, settings, items=[], selected, dirty=false, fetching=false, photoGeneration=0;
+let sourceFilter='all';
 const money=value=>Number(value).toLocaleString('fr-FR')+' FCFA';
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error)}
 function authState(active){$('login').hidden=active;$('workspace').hidden=!active;$('logout').hidden=!active}
@@ -12,17 +13,18 @@ async function catalogue(){
   try{
     items=await api.rpc('reprise_admin_catalogue');
     $('inbox').replaceChildren();
-    if(!items.length){$('inbox').textContent='Les nouveaux imports apparaîtront ici.';return}
-    for(const draft of items){
+    const visible=items.filter(d=>sourceFilter==='all'||(d.source||'aihuishou')===sourceFilter);
+    if(!visible.length){$('inbox').textContent='Aucune fiche pour cette source.';if(!dirty){selected=null;$('editor').hidden=true}return}
+    for(const draft of visible){
       const item=document.createElement('button');
       const state=draft.online?(draft.reviewed_revision===draft.revision?'En ligne':'En ligne · révision à vérifier'):'Brouillon';
-      item.textContent=draft.title+' · '+state;
+      item.textContent=(draft.source==='1688'?'1688':'Occasion')+' · '+draft.title+' · '+state;
       item.setAttribute('aria-current',String(draft.ref===selected?.ref));
       item.onclick=()=>{if(!dirty||confirm('Abandonner les modifications saisies sur cette fiche ?'))openDraft(draft)};
       $('inbox').append(item);
     }
     if (!dirty) {
-      const current=items.find(d=>d.ref===selected?.ref)||items[0];
+      const current=visible.find(d=>d.ref===selected?.ref)||visible[0];
       if(current.ref!==selected?.ref||current.revision!==selected?.revision)openDraft(current);
     }
   }finally{fetching=false}
@@ -32,6 +34,7 @@ function openDraft(d){
   $('editor').hidden=false;$('ref').textContent=d.title;
   $('supplier').textContent='Prix fournisseur relevé · '+Number(d.supplier_price_cny).toLocaleString('fr-FR')+' CNY';
   $('source').href=d.source_url;$('hide').hidden=!d.online;
+  $('source-details').hidden=d.source!=='1688';$('source-data').textContent=JSON.stringify(d.source_details||{},null,2);
   const fields={title:d.title,description:d.description,actual:d.actual_price_cny??d.supplier_price_cny,shipping:d.shipping,
     weight:d.weight_kg,volume:d.volume_m3,override:d.requested_price_xof};
   for(const [name,value] of Object.entries(fields))form.elements[name].value=value??'';
@@ -80,6 +83,7 @@ settingsForm.onsubmit=e=>{
   });
 };
 $('reload').onclick=()=>handle(catalogue);
+$('source-filter').onchange=e=>{if(dirty&&!confirm('Abandonner les modifications de cette fiche ?')){e.target.value=sourceFilter;return}dirty=false;sourceFilter=e.target.value;handle(catalogue)};
 $('login').onsubmit=e=>{
   e.preventDefault();
   const email=e.currentTarget.elements.email.value.trim();
