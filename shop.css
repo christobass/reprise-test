@@ -1,30 +1,7 @@
 /* Reprise · boutique (accueil, boutique, favoris, fiche produit) — design « Contraste ».
    La page d’administration garde sa propre feuille : style.css. */
 
-:root {
-  --bg: #f1f2f4;
-  --card: #ffffff;
-  --plate: #e7e9ed;
-  --ink: #0d0f13;
-  --ink-soft: #3a3f48;
-  --muted: #646a75;
-  --line: #dfe2e7;
-  --black: #0d0f13;
-  --black-2: #23262d;
-  --lime: #c8f03a;
-  --lime-deep: #b3dc1f;
-  --hot: #ff4f38;
-  --shadow: 0 12px 32px rgba(13, 15, 19, .14);
-  --gutter: 16px;
-  --tabbar-h: 64px;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  color-scheme: light;
-  color: var(--ink);
-  background: var(--bg);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-}
+@import url('./theme.css');
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 80px; }
@@ -80,7 +57,7 @@ svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
 
 /* ---------- En-tête ---------- */
 
-.site-header { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); background: rgba(241, 242, 244, .9); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); }
+.site-header { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); }
 .site-header__in { display: flex; align-items: center; gap: 12px; height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 23px; font-weight: 900; letter-spacing: -.05em; color: var(--black); }
 .brand__mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--lime); color: var(--black); }
@@ -88,7 +65,7 @@ svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
 .top-nav { display: none; }
 .header-contact { margin-left: auto; background: var(--black); color: var(--lime); box-shadow: none; }
 
-.appbar { position: sticky; top: 0; z-index: 15; padding-top: env(safe-area-inset-top, 0px); background: rgba(241, 242, 244, .92); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); }
+.appbar { position: sticky; top: 0; z-index: 15; padding-top: env(safe-area-inset-top, 0px); background: var(--header-bg); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); }
 .appbar__in { display: flex; align-items: center; gap: 4px; height: 60px; }
 .appbar__title { flex: 1; min-width: 0; padding-left: 2px; font-size: 21px; font-weight: 900; letter-spacing: -.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .appbar__spacer { flex: 1; }
@@ -556,3 +533,15 @@ img.broken { display: none; }
 .inspection dt { color: var(--muted); }
 .inspection dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
 .p-card__badge { min-height: 25px; height: auto; padding: 3px 8px; font-size: 12px; line-height: 1.35; }
+
+@media (prefers-color-scheme: dark) {
+  :focus-visible { outline-color: var(--lime); }
+  .brand { color: var(--ink); }
+  .search__field input::placeholder { color: var(--muted); }
+  .p-card__price { color: var(--black); }
+  .p-card__media, .gallery__stage, .thumb, .feature__media { background: #e7e9ed; }
+  .p-card__media img, .gallery__slide img, .thumb img, .feature__media img { mix-blend-mode: normal; }
+  .thumb[aria-current="true"] { outline-color: var(--lime); }
+  .badge, .top-nav .count { color: var(--black); }
+  .opt input:checked { border-color: var(--lime); }
+}

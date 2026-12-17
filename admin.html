@@ -1,5 +1,8 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reprise · Administration</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="./">↻ Reprise</a><button id="logout" hidden>Se déconnecter</button></header><main>
+<body><header class="admin-header"><div class="admin-header__inner">
+<a class="brand" href="./"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.4 12a7.4 7.4 0 1 1-2.17-5.23"/><path d="M19.5 4.2v4.6h-4.6"/></svg></span>Reprise</a>
+<span class="admin-header__label">Administration</span><button id="logout" hidden>Se déconnecter</button>
+</div></header><main>
 <h1>Catalogue privé</h1><p>Vérifiez les fiches reçues de l’extension, puis publiez les appareils retenus.</p>
 <p id="status" class="status" role="status"></p>
 <form id="login" class="panel"><h2>Connexion administrateur</h2><label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label><button class="primary">Envoyer le lien de connexion</button></form>
